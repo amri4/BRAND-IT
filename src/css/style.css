@@ -4,5 +4,6 @@ body {
     color: white;
 }
 #click {
+    border: none;
     border-radius: 20px;
 }
