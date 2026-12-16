@@ -3,3 +3,6 @@ body {
     background-color: black;
     color: white;
 }
+#click {
+    border-radius: 20px;
+}
