@@ -12,3 +12,6 @@ body {
     height: 50px;
     background-color: skyblue;
 }
+#click:active {
+    background-color: blue;
+}
