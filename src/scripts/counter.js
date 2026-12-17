@@ -1,3 +1,4 @@
+alert("COUNTER JS LOADED!");
 const input = document.getElementById("textInput");
 const output = document.getElementById("count");
 
