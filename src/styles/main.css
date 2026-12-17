@@ -6,4 +6,10 @@ body {
 #homePage {
     position: relative;
     left: 100px;
+    background-color: #1fb35f;
+    border-radius: 10px;
+    height: 50px;
+}
+#homePage:active {
+    
 }
