@@ -1,5 +1,5 @@
 
-const API_URL = "http://free-ash.heavencloud.in:2963";
+const API_URL = "http://0.0.0.0:2963";
 
 const input = document.getElementById("textInput");
 const count = document.getElementById("count");
