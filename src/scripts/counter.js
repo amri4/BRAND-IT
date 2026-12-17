@@ -1,39 +1,33 @@
-alert("COUNTER JS LOADED!");
+
+const API_URL = "http://YOUR-SERVER-IP:2963";
 
 const input = document.getElementById("textInput");
-const output = document.getElementById("count");
+const count = document.getElementById("count");
 
-console.log("Input:", input);
-console.log("Output:", output);
-
-input.addEventListener("input", async () => {
-
-    console.log("Sending:", input.value);
-
+async function updateCount() {
     try {
-        const response = await fetch(
-            "http://127.0.0.1:5000/api/count",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    text: input.value
-                })
-            }
-        );
+        const response = await fetch(`${API_URL}/api/count`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                text: input.value
+            })
+        });
 
-        console.log("Status:", response.status);
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
 
         const data = await response.json();
 
-        console.log("Response:", data);
-
-        output.textContent = data.count;
+        count.textContent = data.count;
 
     } catch (error) {
-        console.error("FETCH ERROR:", error);
-        alert("FETCH ERROR: " + error.message);
+        console.error("Backend connection failed:", error);
+        count.textContent = "Error";
     }
-});
+}
+
+input.addEventListener("input", updateCount);
