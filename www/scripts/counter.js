@@ -1,0 +1,33 @@
+
+const API_URL = "http://78.154.103.30:10730";
+
+const input = document.getElementById("textInput");
+const count = document.getElementById("count");
+
+async function updateCount() {
+    try {
+        const response = await fetch(`${API_URL}/api/count`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                text: input.value
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        count.textContent = data.count;
+
+    } catch (error) {
+        console.error("Backend connection failed:", error);
+        count.textContent = "Error";
+    }
+}
+
+input.addEventListener("input", updateCount);
