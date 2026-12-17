@@ -1,5 +1,5 @@
 
-const API_URL = "http://0.0.0.0:2963";
+const API_URL = "http://78.154.103.30:10730";
 
 const input = document.getElementById("textInput");
 const count = document.getElementById("count");
