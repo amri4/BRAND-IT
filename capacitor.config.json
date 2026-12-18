@@ -1,6 +1,6 @@
 {
-  "appId": "com.brandit.app",
-  "appName": "Brand It",
+  "appId": "com.easyday.app",
+  "appName": "Easy Day",
   "webDir": "www",
   "server": {
     "cleartext": true
