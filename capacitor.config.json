@@ -1,5 +1,8 @@
 {
   "appId": "com.brandit.app",
   "appName": "Brand It",
-  "webDir": "www"
+  "webDir": "www",
+  "server": {
+    "cleartext": true
+  }
 }
