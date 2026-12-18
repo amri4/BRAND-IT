@@ -1,3 +1,6 @@
+console.log("APP ORIGIN:", window.location.origin);
+console.log("APP URL:", window.location.href);
+console.log("API URL:", API_URL);
 
 const API_URL = "http://78.154.103.30:10730";
 
