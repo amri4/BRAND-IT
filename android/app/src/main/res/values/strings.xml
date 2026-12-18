@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">EasyDay</string>
-    <string name="title_activity_main">Brand It</string>
-    <string name="package_name">com.brandit.app</string>
-    <string name="custom_url_scheme">com.brandit.app</string>
+    <string name="title_activity_main">EasyDay</string>
+    <string name="package_name">com.easyday.app</string>
+    <string name="custom_url_scheme">com.easyday.app</string>
 </resources>
