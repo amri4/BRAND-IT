@@ -26,6 +26,8 @@ async function updateCount() {
 
     } catch (error) {
         console.error("Backend connection failed:", error);
+        console.error("Error name:", error.name);
+        console.error("Error message:", error.message);
         count.textContent = "Error";
     }
 }
