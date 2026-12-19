@@ -12,8 +12,10 @@
     width: 200px;
 }
 #toggle-menu {
+    position: relative;
     display: flex;
     align-items: center;
+    left: -10px;
     width: 100%;
     padding: 15px;
     background: transparent;
@@ -21,6 +23,8 @@
     white-space: nowrap;
 }
 .menu-item {
+    position: relative;
+    left: -10px;
     display: flex;
     align-items: center;
     gap: 15px;
