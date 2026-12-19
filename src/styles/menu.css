@@ -9,11 +9,11 @@
 #homePage:active {
     background-color: #292929;
 }
-.home-menu-text svg{
+#home-menu-text svg{
     transform: translate(-5px, 2px);
     color: #006dff;
 }
-.menu {
+#menu {
     background-color: #191919;
     position: absolute;
     top: 0px;
@@ -32,7 +32,7 @@
 #open-menu:active {
     background-color: #292929;
 }
-.open-menu-text svg {
+#open-menu-text svg {
     transform: translate(-5px, 2px);
     color: #ffa600;
 }
