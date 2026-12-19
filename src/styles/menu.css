@@ -1,4 +1,5 @@
 .sidebar {
+    position: fixed;
     background-color: #191919;
     position: absolute;
     top: 0px;
@@ -9,7 +10,7 @@
     transition: width 0.3s ease;
 }
 .sidebar.expanded {
-    width: 200px;
+    width: 150px;
 }
 #toggle-menu {
     position: relative;
@@ -40,6 +41,9 @@
     text-align: center;
 }
 .text {
+    color: #999999;
+    position: absolute;
+    left: 50px;
     opacity: 0;
     transition: opacity 0.2s;
 }
@@ -51,4 +55,12 @@
 }
 .sidebar-icon {
     color: #ffb100
+}
+#toggle-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.sidebar.expanded #toggle-icon {
+    transform: rotate(180deg);
 }
