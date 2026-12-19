@@ -56,11 +56,11 @@
 .sidebar-icon {
     color: #ffb100
 }
-#toggle-icon {
+#sidebar-icon {
     display: inline-block;
     transition: transform 0.3s ease;
 }
 
-.sidebar.expanded #toggle-icon {
+.sidebar.expanded #sidebar-icon {
     transform: rotate(180deg);
 }
