@@ -60,7 +60,6 @@
     display: inline-block;
     transition: transform 0.3s ease;
 }
-
-.sidebar.expanded #sidebar-icon {
-    transform: scale(-1);
+#sidebar-icon.changing {
+    transform: scaleX(0);
 }
