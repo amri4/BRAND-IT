@@ -1,0 +1,38 @@
+#homePage {
+    position: relative;
+    top: 30px;
+    left: 7px;
+    width: 30px;
+    background-color: #191919;
+    border: none;
+}
+#homePage:active {
+    background-color: #292929;
+}
+.home-menu-text svg{
+    transform: translate(-5px, 2px);
+    color: #006dff;
+}
+.menu {
+    background-color: #191919;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 40px;
+    height: 100vh;
+}
+#open-menu {
+    position: relative;
+    top: 10px;
+    left: 7px;
+    width: 30px;
+    background-color: #191919;
+    border: none;
+}
+#open-menu:active {
+    background-color: #292929;
+}
+.open-menu-text svg {
+    transform: translate(-5px, 2px);
+    color: #ffa600;
+}
