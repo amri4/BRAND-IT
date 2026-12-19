@@ -5,6 +5,8 @@ body {
     background-color: black;
 }
 #textInput {
+    position: relative;
+    left: 70px;
     background: transparent;
     color: white;
 
@@ -21,4 +23,8 @@ body {
 #textInput:focus {
     border-bottom-color: #14ad00;
     box-shadow: 0 5px 12px -5px #14ad00;
+}
+#count {
+    position: relative;
+    left: 70px;
 }
