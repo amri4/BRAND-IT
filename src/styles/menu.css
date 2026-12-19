@@ -62,5 +62,5 @@
 }
 
 .sidebar.expanded #sidebar-icon {
-    transform: rotate(180deg);
+    transform: scale(-1);
 }
