@@ -3,6 +3,14 @@ body {
     color: white;
     background-color: black;
 }
+h1 {
+    position:relative;
+    left:70px;
+}
+p {
+    position: relative;
+    left: 70px;
+}
 #homePage {
     position: relative;
     left: 100px;
@@ -10,6 +18,6 @@ body {
     border-radius: 10px;
     height: 50px;
 }
-#homePage:active {
-    
+.menu {
+    background-color: #191919;
 }
