@@ -1,64 +1,66 @@
+
 async function initializeLanguage() {
     const savedLanguage = localStorage.getItem("appLanguage") || "en";
 
-    await i18next.init({
-        lng: savedLanguage,
-        fallbackLng: "en",
-        resources: {
-            en: {
-                translation: await fetch("./scripts/languages/en.json").then(r => r.json())
-            },
-            ar: {
-                translation: await fetch("./scripts/languages/ar.json").then(r => r.json())
+    try {
+        await i18next.init({
+            lng: savedLanguage,
+            fallbackLng: "en",
+            resources: {
+                en: {
+                    translation: await fetch("./scripts/languages/en.json").then(response => {
+                        if (!response.ok) throw new Error("English translation failed to load");
+                        return response.json();
+                    })
+                },
+                ar: {
+                    translation: await fetch("./scripts/languages/ar.json").then(response => {
+                        if (!response.ok) throw new Error("Arabic translation failed to load");
+                        return response.json();
+                    })
+                }
             }
-        }
-    });
-    changeTheme(i18next.language);
+        });
 
-    updateLanguage();
+        changeTheme(i18next.language);
+        updateLanguage();
+
+    } catch (error) {
+        console.error("Language initialization failed:", error);
+    }
 }
 
+
+// Switch CSS theme
+function changeTheme(language) {
+    document.querySelectorAll("[data-lang-css]").forEach(link => {
+        link.disabled = link.dataset.langCss !== language;
+    });
+}
+
+
+// Update translated text
 function updateLanguage() {
     document.querySelectorAll("[data-i18n]").forEach(element => {
         element.textContent = i18next.t(element.dataset.i18n);
     });
 
     document.documentElement.lang = i18next.language;
-    document.documentElement.lang = i18next.language;
-    document.documentElement.dir = i18next.language === "ar" ? "rtl" : "ltr";
-    
-    document.body.style.textAlign =
-        i18next.language === "ar" ? "right" : "left";}
+}
 
+
+// Change language
 async function changeLanguage(language) {
+    if (!["en", "ar"].includes(language)) return;
+
     await i18next.changeLanguage(language);
-    changeTheme(language);
 
     localStorage.setItem("appLanguage", language);
 
+    changeTheme(language);
     updateLanguage();
 }
 
-function changeTheme(language) {
-    const files = [
-        "homepage",
-        "main",
-        "menu"
-    ];
 
-    document.querySelectorAll("[data-theme]").forEach(el => {
-        el.remove();
-    });
-
-    files.forEach(file => {
-        const link = document.createElement("link");
-
-        link.rel = "stylesheet";
-        link.href = `./styles/${language}/${file}.css`;
-        link.dataset.theme = language;
-
-        document.head.appendChild(link);
-    });
-}
-
+// Start language system
 initializeLanguage();
