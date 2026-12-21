@@ -1,7 +1,7 @@
 
 const GOOGLE_CLIENT_ID = "3806002998-v2idmk9sok0futk7b18gm0sn2mi09eoh.apps.googleusercontent.com";
 
-const API_URL = "YOUR_HTTPS_BACKEND_URL";
+const API_URL = "http://78.154.103.30:10730";
 
 
 function showMessage(message) {
