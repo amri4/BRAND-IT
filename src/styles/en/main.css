@@ -1,0 +1,13 @@
+
+body {
+    color: white;
+    background-color: black;
+}
+h1 {
+    position:relative;
+    left:70px;
+}
+p {
+    position: relative;
+    left: 70px;
+}
