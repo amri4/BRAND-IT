@@ -10,3 +10,16 @@
     width: 100%;
     max-width: 420px;
 }
+
+.register-heading {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.register-heading h2 {
+    margin-bottom: 8px;
+}
+
+.register-heading p {
+    color: var(--text-secondary);
+}
