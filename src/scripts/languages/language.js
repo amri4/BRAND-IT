@@ -13,6 +13,7 @@ async function initializeLanguage() {
             }
         }
     });
+    changeTheme(i18next.language);
 
     updateLanguage();
 }
@@ -31,10 +32,33 @@ function updateLanguage() {
 
 async function changeLanguage(language) {
     await i18next.changeLanguage(language);
+    changeTheme(language);
 
     localStorage.setItem("appLanguage", language);
 
     updateLanguage();
+}
+
+function changeTheme(language) {
+    const files = [
+        "homepage",
+        "main",
+        "menu"
+    ];
+
+    document.querySelectorAll("[data-theme]").forEach(el => {
+        el.remove();
+    });
+
+    files.forEach(file => {
+        const link = document.createElement("link");
+
+        link.rel = "stylesheet";
+        link.href = `./styles/${language}/${file}.css`;
+        link.dataset.theme = language;
+
+        document.head.appendChild(link);
+    });
 }
 
 initializeLanguage();
