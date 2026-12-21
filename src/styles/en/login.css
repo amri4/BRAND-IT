@@ -1,0 +1,102 @@
+/* Login page */
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            #1c3155 0%,
+            #0b1020 55%
+        );
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.login-card {
+    padding: 40px 30px;
+    border: 1px solid #263653;
+    border-radius: 22px;
+    background: rgba(20, 28, 48, 0.92);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #3685ff;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo h1 {
+    font-size: 25px;
+    margin: 0;
+}
+
+.login-heading h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.login-heading p {
+    color: #9baac4;
+    font-size: 14px;
+}
+
+.login-content {
+    margin-top: 38px;
+}
+
+.login-label {
+    color: #c4cee0;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#googleSignIn {
+    display: flex;
+    justify-content: center;
+    min-height: 42px;
+}
+
+.login-message {
+    color: #ff7777;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.login-card footer {
+    margin-top: 45px;
+    color: #71809b;
+    font-size: 12px;
+}
+
+@media (max-width: 400px) {
+    .login-card {
+        padding: 35px 20px;
+    }
+}
