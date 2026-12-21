@@ -23,8 +23,11 @@ function updateLanguage() {
     });
 
     document.documentElement.lang = i18next.language;
+    document.documentElement.lang = i18next.language;
     document.documentElement.dir = i18next.language === "ar" ? "rtl" : "ltr";
-}
+    
+    document.body.style.textAlign =
+        i18next.language === "ar" ? "right" : "left";}
 
 async function changeLanguage(language) {
     await i18next.changeLanguage(language);
