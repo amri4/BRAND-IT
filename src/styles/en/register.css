@@ -77,3 +77,16 @@
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+#registerMessage {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.register-card footer {
+    margin-top: 35px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
