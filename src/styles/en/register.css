@@ -51,3 +51,29 @@
     outline: 2px solid var(--primary-color);
     border-color: transparent;
 }
+
+#registerButton {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary-color);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#registerButton:hover {
+    opacity: 0.9;
+}
+
+#registerButton:active {
+    transform: scale(0.98);
+}
+
+#registerButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
