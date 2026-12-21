@@ -1,8 +1,7 @@
 
 const GOOGLE_CLIENT_ID = "3806002998-v2idmk9sok0futk7b18gm0sn2mi09eoh.apps.googleusercontent.com";
 
-// Your Flask backend address
-const API_URL = "http://78.154.103.30:10730";
+const API_URL = "YOUR_HTTPS_BACKEND_URL";
 
 
 function showMessage(message) {
@@ -45,9 +44,13 @@ async function handleGoogleLogin(response) {
             `${API_URL}/api/auth/google`,
             {
                 method: "POST",
+
+                credentials: "include",
+
                 headers: {
                     "Content-Type": "application/json"
                 },
+
                 body: JSON.stringify({
                     token: response.credential
                 })
@@ -60,11 +63,11 @@ async function handleGoogleLogin(response) {
             throw new Error(data.error || "Login failed.");
         }
 
-        if (data.status === "new_user") {
+        if (data.status === "registration_required") {
             window.location.href = "pages/register.html";
         }
 
-        else if (data.status === "existing_user") {
+        else if (data.status === "authenticated") {
             window.location.href = "pages/home.html";
         }
 
@@ -81,5 +84,4 @@ async function handleGoogleLogin(response) {
 }
 
 
-// Wait until Google's library is available
 window.addEventListener("load", initializeGoogleLogin);
