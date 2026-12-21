@@ -1,45 +1,38 @@
 
+function changeTheme(language) {
+    document.querySelectorAll("[data-lang-css]").forEach(link => {
+        link.disabled = link.dataset.langCss !== language;
+    });
+
+    console.log("Theme selected:", language);
+}
+
 async function initializeLanguage() {
-    const savedLanguage = localStorage.getItem("appLanguage") || "en";
+    console.log("Language script started");
 
     try {
+        const en = await fetch("./scripts/languages/en.json").then(r => r.json());
+        const ar = await fetch("./scripts/languages/ar.json").then(r => r.json());
+
         await i18next.init({
-            lng: savedLanguage,
+            lng: localStorage.getItem("appLanguage") || "en",
             fallbackLng: "en",
             resources: {
-                en: {
-                    translation: await fetch("./scripts/languages/en.json").then(response => {
-                        if (!response.ok) throw new Error("English translation failed to load");
-                        return response.json();
-                    })
-                },
-                ar: {
-                    translation: await fetch("./scripts/languages/ar.json").then(response => {
-                        if (!response.ok) throw new Error("Arabic translation failed to load");
-                        return response.json();
-                    })
-                }
+                en: { translation: en },
+                ar: { translation: ar }
             }
         });
 
         changeTheme(i18next.language);
         updateLanguage();
 
+        console.log("Language initialized:", i18next.language);
+
     } catch (error) {
-        console.error("Language initialization failed:", error);
+        console.error("Language error:", error);
     }
 }
 
-
-// Switch CSS theme
-function changeTheme(language) {
-    document.querySelectorAll("[data-lang-css]").forEach(link => {
-        link.disabled = link.dataset.langCss !== language;
-    });
-}
-
-
-// Update translated text
 function updateLanguage() {
     document.querySelectorAll("[data-i18n]").forEach(element => {
         element.textContent = i18next.t(element.dataset.i18n);
@@ -48,19 +41,14 @@ function updateLanguage() {
     document.documentElement.lang = i18next.language;
 }
 
-
-// Change language
 async function changeLanguage(language) {
     if (!["en", "ar"].includes(language)) return;
 
     await i18next.changeLanguage(language);
 
     localStorage.setItem("appLanguage", language);
-
     changeTheme(language);
     updateLanguage();
 }
 
-
-// Start language system
 initializeLanguage();
