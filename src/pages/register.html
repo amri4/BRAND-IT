@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Everyday | Create your family</title>
+
+    <link rel="stylesheet" href="../styles/en/main.css">
+    <link rel="stylesheet" href="../styles/en/register.css">
+
+    <!script src="../scripts/register.js" defer></!script>
+
+</head>
+
+<body>
+    
+    <main class="register-container">
+
+        <div class="register-card">
+            <div class="logo">
+                <div class="logo-icon">E</div>
+                <h1>| Everyday</h1>
+            </div>
+            <div class="register-heading">
+                <h2>Let's set up your family</h2>
+                <p>A few details and you're ready to go.</p>
+            </div>
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="familyName">Family name</label>
+                    <input
+                        type="text"
+                        id="familyName"
+                        name="familyName"
+                        placeholder="e.g. The Smith Family"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="relationship">Your relationship to the family</label>
+
+                    <select id="relationship" name="relationship" required>
+                        <option value="">Select your relationship</option>
+                        <option value="father">Father</option>
+                        <option value="mother">Mother</option>
+                        <option value="son">Son</option>
+                        <option value="daughter">Daughter</option>
+                        <option value="brother">Brother</option>
+                        <option value="sister">Sister</option>
+                        <option value="grandfather">Grandfather</option>
+                        <option value="grandmother">Grandmother</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="birthDate">Your birth date</label>
+                    <input
+                        type="date"
+                        id="birthDate"
+                        name="birthDate"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="registerButton">
+                    Create family
+                </button>
+
+                <p id="registerMessage"></p>
+
+            </form>
+
+            <footer>
+                <p>Made for the moments that matter.</p>
+            </footer>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

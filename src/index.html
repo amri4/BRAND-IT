@@ -1,32 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BRAND-IT</title>
-    <link rel="stylesheet" href="styles/en/main.css">
-    <link rel="stylesheet" href="styles/en/menu.css">
-    <script src="scripts/main.js" defer></script>
-    <script src="scripts/menu.js" defer></script>
-</head>
-<body>
-    <h1>BRAND-IT BETA</h1>
-    <p>Welcome, devoloper!</p>
 
-    <aside class="sidebar" id="sidebar">
-        <button id="toggle-menu">
-            <span id="sidebar-icon" class="icon sidebar-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-left-open preview-icon"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg>
-            </span>
-            <span class="text">Close sidebar</span>
-        </button>
-        
-        <button class="menu-item home" id="homePage" onclick="homePage()">
-            <span class="icon home-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house preview-icon"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-            </span>
-            <span class="text">Home</span>
-        </button>
+    <title>Everyday | Sign in</title>
+
+    <link rel="stylesheet" href="styles/en/main.css">
+    <link rel="stylesheet" href="styles/en/login.css">
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="scripts/google-login.js" defer></script>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <div class="logo">
+                <div class="logo-icon">E</div>
+                <h1>| Everyday</h1>
+            </div>
+
+            <div class="login-heading">
+                <h2>Welcome back</h2>
+                <p>Your family, all in one place.</p>
+            </div>
+
+            <div class="login-content">
+
+                <p class="login-label">Sign in to continue</p>
+
+                <div id="googleSignIn"></div>
+
+                <p id="loginMessage" class="login-message"></p>
+
+            </div>
+
+            <footer>
+                <p>Made for the moments that matter.</p>
+            </footer>
+
+        </div>
+
+    </main>
 
 </body>
+
 </html>

@@ -1,16 +1,21 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Home Page</title>
-    <link rel="stylesheet" href="../styles/en/homepage.css">
-    <link rel="stylesheet" href="../styles/en/menu.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAND-IT</title>
+    <script src="../scripts/main.js" defer></script>
     <script src="../scripts/menu.js" defer></script>
 
+    <!-- English CSS -->
+    <link rel="stylesheet" href="../styles/en/main.css" data-lang-css="en">
+    <link rel="stylesheet" href="../styles/en/menu.css" data-lang-css="en">
+    
 </head>
 <body>
-    <input id="textInput">
-    <span id="count">0</span>
-    
+    <h1>BRAND-IT BETA</h1>
+    <p>Welcome, devoloper!</p>
+
     <aside class="sidebar" id="sidebar">
         <button id="toggle-menu">
             <span id="sidebar-icon" class="icon sidebar-icon">
@@ -25,14 +30,6 @@
             </span>
             <span class="text">Home</span>
         </button>
-    
 
-    <script 
-        src="https://cdn.jsdelivr.net/npm/eruda">
-    </script>
-    <script>
-        eruda.init();
-    </script>
-    <script type="module" src="../scripts/counter.js"></script>
 </body>
 </html>
