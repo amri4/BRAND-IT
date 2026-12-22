@@ -1,11 +1,12 @@
 
-name: Build BRAND-IT APK
+name: Build Everyday APK
 
 on:
   push:
     paths:
       - 'app-version.json'
       - '.github/workflows/build.yml'
+      - 'android/app/build.gradle'
   workflow_dispatch:
 
 jobs:
@@ -36,15 +37,25 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Build APK
+      - name: Prepare signing key
+        env:
+          SIGNING_KEY_BASE64: ${{ secrets.SIGNING_KEY_BASE64 }}
+        run: |
+          echo "$SIGNING_KEY_BASE64" | base64 --decode > android/app/everyday-release.jks
+
+      - name: Build signed APK
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BRAND-IT-${{ github.sha }}
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Everyday-${{ github.sha }}
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
