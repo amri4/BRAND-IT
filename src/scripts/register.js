@@ -19,4 +19,30 @@ registerForm.addEventListener("submit", async (event) => {
         relationship: document.getElementById("relationship").value,
         birth_date: document.getElementById("birthDate").value
     };
+    try {
+        const response = await fetch(
+            `${API_URL}/api/auth/register`,
+            {
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            }
+        );
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Registration failed.");
+        }
+        showMessage(`Family created! Your invite code: ${data.invite_code}`);
+    }
+    catch (error) {
+        console.error(error);
+        showMessage(error.message || "Something went wrong.");
+    }
+    finally {
+        registerButton.disabled = false;
+    }
 });
