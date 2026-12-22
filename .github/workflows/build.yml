@@ -53,6 +53,11 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease
 
+      - name: Verify APK certificate
+        run: |
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)
+          "$APKSIGNER" verify --print-certs android/app/build/outputs/apk/release/app-release.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
