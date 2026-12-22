@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "BRAND-IT application",
   "scripts": {
-    "build": "rm -rf www && mkdir -p www && cp -R src/. www/",
+    "build": "rm -rf www && mkdir -p www && cp -R src/. www/ && esbuild src/scripts/google-login-entry.js --bundle --format=iife --platform=browser --outfile=www/scripts/google-login.bundle.js",
     "test": "echo \"No tests configured\""
   },
   "type": "commonjs",
