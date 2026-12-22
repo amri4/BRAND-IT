@@ -7,6 +7,31 @@ const registerButton = document.getElementById("registerButton");
 function showMessage(message) {
     registerMessage.textContent = message;
 }
+async function checkAuthentication() {
+
+    try {
+        const response = await fetch(
+            `${API_URL}/api/auth/me`,
+            {
+                method: "GET",
+                credentials: "include"
+            }
+        );
+
+        if (!response.ok) {
+            window.location.href = "../index.html";
+            return;
+        }
+
+    }
+    catch (error) {
+        console.error(error);
+        showMessage("Unable to verify your session. Please try again.");
+    }
+}
+
+checkAuthentication();
+
 registerForm.addEventListener("submit", async (event) => {
     
     event.preventDefault();
