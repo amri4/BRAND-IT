@@ -1,13 +1,20 @@
+* {
+    box-sizing: border-box;
+}
 
 body {
+    margin: 0;
+    min-height: 100vh;
     color: white;
-    background-color: black;
+    background-color: #0B1020;
+    font-family: Arial, sans-serif;
 }
-h1 {
-    position:relative;
-    left:70px;
-}
-p {
-    position: relative;
-    left: 70px;
+
+:root {
+    --primary-color: #3685FF;
+    --accent-color: #35D9F2;
+    --surface-color: #141C30;
+    --text-color: #FFFFFF;
+    --text-secondary: #A0AEC0;
+    --border-color: #2B3852;
 }
