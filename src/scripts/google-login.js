@@ -1,6 +1,6 @@
 const GOOGLE_CLIENT_ID = "3806002998-v2idmk9sok0futk7b18gm0sn2mi09eoh.apps.googleusercontent.com";
 
-const API_URL = "http://78.154.103.30:10730";
+const API_URL = "https://everyday.wispbyte.app";
 
 function showMessage(message) {
     document.getElementById("loginMessage").textContent = message;
