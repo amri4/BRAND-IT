@@ -9,6 +9,11 @@
 .register-card {
     width: 100%;
     max-width: 420px;
+    background: var(--surface-color);
+    padding: 35px;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
 }
 
 .register-heading {
