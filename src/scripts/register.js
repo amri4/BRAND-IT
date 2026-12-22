@@ -22,6 +22,12 @@ async function checkAuthentication() {
             window.location.href = "../index.html";
             return;
         }
+        const data = await response.json();
+
+        if (data.registered) {
+            window.location.href = "home.html";
+            return;
+        }
 
     }
     catch (error) {
