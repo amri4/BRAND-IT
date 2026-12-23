@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "description": "BRAND-IT application",
   "scripts": {
-      "build": "rm -rf www && mkdir -p www && cp -R src/. www/",
-      "test": "echo \"No tests configured\""
+    "build": "rm -rf www && mkdir -p www && cp -R src/. www/",
+    "test": "echo \"No tests configured\""
   },
   "type": "commonjs",
   "dependencies": {
     "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.3",
     "@capawesome/capacitor-google-sign-in": "^9.1.0"
   },
   "devDependencies": {
