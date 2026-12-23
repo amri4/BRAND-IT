@@ -36,9 +36,9 @@ async function sendToken(token) {
     }
 
     if (data.status === "registration_required") {
-        window.location.href = "src/pages/register.html";
+        window.location.href = "./pages/register.html";
     } else if (data.status === "authenticated") {
-        window.location.href = "src/pages/home.html";
+        window.location.href = "./pages/home.html";
     } else {
         throw new Error("Unexpected server response.");
     }
