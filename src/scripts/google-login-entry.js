@@ -123,4 +123,6 @@ async function initializeLogin() {
     }
 }
 
+console.log("Google login script loaded");
+
 window.addEventListener("DOMContentLoaded", initializeLogin);
