@@ -11,7 +11,66 @@
             Create your account
         </h1>
         <p>
-            Join everyday and make everyday life easier.
+            Join everyday and make Everyday life easier.
+        </p>
+        <form id="register-form">
+            <label for="first-name">
+                First Name
+            </label>
+            <input
+                type="text"
+                id="first-name"
+                name="first_name"
+                required
+            >
+            <label for="last-name">
+                Last Name
+            </label>
+            <input
+                type="text"
+                id="last-name"
+                name="last_name"
+                required
+            >
+            <label for="email">
+                Email
+            </label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                required
+            >
+            <label for="password">
+                Password
+            </label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                minlength="8"
+            >
+            <label for="confirm-password">
+                Confirm Password
+            </label>
+            <input
+                type="password"
+                id="confirm-password"
+                name="confirm-password"
+                required
+                minlength="8"
+            >
+            <p id="register-message" role="status"></p>
+            <button id="register-button" type="submit">
+                Create Account
+            </button>
+        </form>
+        <p>
+            Already have an account?
+            <a href="login.html">
+                Log in
+            </a>
         </p>
     </main>
 </body>
