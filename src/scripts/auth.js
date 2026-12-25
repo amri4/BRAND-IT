@@ -17,6 +17,13 @@ if (registerForm) {
         if (password !== confirmPassword) {
             registerMessage.textContent = "password do not match.";
             return;
+        const response = await fetch(`${API_URL}/api/accounts/register`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body:
+        })
         }
     });
 }
