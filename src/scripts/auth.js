@@ -62,7 +62,7 @@ codeInputs.forEach((input, index) => {
         const pastedText = event.clipboardData.getData("text");
         const digits = pastedText.replace(/\D/g, "");
         const code = digits.slice(0, 6);
-        for (let i = index, j = 0; j < code.length, i < codeInputs.length; i++, j++) {
+        for (let i = index, j = 0; j < code.length && i < codeInputs.length; i++, j++) {
             codeInputs[i].value = code[j]
         };
         if (code.length > 0) {
