@@ -65,7 +65,7 @@ codeInputs.forEach((input, index) => {
         for (let i = index, j = 0; j < code.length && i < codeInputs.length; i++, j++) {
             codeInputs[i].value = code[j]
         };
-        if (code.length > 0) {
+        if (j > 0) {
             codeInputs[index + j - 1].focus();
         };
     });
