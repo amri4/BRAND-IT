@@ -1,0 +1,16 @@
+.otp {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+}
+.otp input{
+    width: 64px;
+    height: 80px;
+    text-align: center;
+    font-size: 34px;
+    border: 0; border-bottom: 4px solid #cfc8ba;
+    background: none; outline: none;
+}
+.otp input:focus {
+    border-color: #6c5cff;
+}
