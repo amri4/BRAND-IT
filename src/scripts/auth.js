@@ -95,6 +95,9 @@ if (verifyForm) {
                 email: email,
                 code: code
             })
-        })
+        });
+        const result = await response.json()
+
+        verifyMessage.textContent = result.message
     })
 }
