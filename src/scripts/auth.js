@@ -103,7 +103,7 @@ if (verifyForm) {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                email: email,
+                registration_token: registrationToken,
                 code: code
             })
         });
@@ -117,6 +117,8 @@ if (verifyForm) {
         );
         
         if (result.status === "registered") {
+            sessionStorage.removeItem("registration_token");
+            sessionStorage.removeItem("registration_email");
             window.location.href = "login.html";
             verifyMessage.classList.add("message-success");
         } else if (result.status === "error") {
