@@ -2,6 +2,8 @@ const API_URL = "https://everyday.wispbyte.app";
 
 const registerForm = document.getElementById("register-form");
 const registerMessage = document.getElementById("register-message");
+const verifyForm = document.getElementById("verify-form");
+const verifyMessage = document.getElementById("verify-message");
 
 
 if (registerForm) {
@@ -70,3 +72,29 @@ codeInputs.forEach((input, index) => {
         };
     });
 });
+
+
+
+const params = new URLSearchParams(window.location.search);
+const email = params.get("email");
+if (verifyForm) {
+    verifyForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const code = Array.from(codeInputs).map(number => number.value).join("");
+        if (code.length !== 6) {
+            verifyMessage.textContent = "Please enter the 6-digit verification code."
+            return
+        }
+
+        const response = await fetch(`${API_URL}/api/accounts/verify`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                code: code
+            })
+        })
+    })
+}
