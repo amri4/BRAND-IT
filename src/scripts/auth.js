@@ -38,8 +38,16 @@ if (registerForm) {
 
         registerMessage.textContent = result.message;
 
+        registerMessage.classList.remove(
+            "message-success",
+            "message-error"
+        );
+
         if (result.status === "pending_verification") {
             window.location.href = `verify.html?email=${encodeURIComponent(email)}`;
+            registerMessage.classList.add("message-success");
+        } else if (result.status === "error") {
+            registerMessage.classList.add("message-error");
         }
     });
 }
@@ -102,9 +110,18 @@ if (verifyForm) {
         const result = await response.json()
 
         verifyMessage.textContent = result.message;
+
+        verifyMessage.classList.remove(
+            "message-success",
+            "message-error"
+        );
+        
         if (result.status === "registered") {
             window.location.href = "login.html";
-        };
+            verifyMessage.classList.add("message-success");
+        } else if (result.status === "error") {
+            verifyMessage.classList.add("message-error");
+        }
     })
 }
 
@@ -130,8 +147,17 @@ if (loginForm) {
         const result = await response.json();
 
         loginMessage.textContent = result.message;
+
+        loginMessage.classList.remove(
+            "message-success",
+            "message-error"
+        );
+        
         if (result.status === "logged_in") {
             window.location.href = "../index.html";
-        };
+            loginMessage.classList.add("message-success");
+        } else if (result.status === "error") {
+            loginMessage.classList.add("message-error");
+        }
     });
 }
