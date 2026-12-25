@@ -10,8 +10,7 @@
 }
 .otp input{
     color: var(--text-color);
-    width: 32px;
-    height: 40px;
+    width: 32px; height: 40px;
     text-align: center;
     font-size: 34px;
     border: 0; border-bottom: 4px solid #cfc8ba;
@@ -22,3 +21,15 @@
 }
 
 /*==============LOGIN==================*/
+#login-form {
+    position: relative; top: 50px;
+}
+.email {
+    position: relative; top: -40px;
+}
+.email label {
+    position: absolute; top: -10px;
+}
+.to-register {
+    position: relative; top: 50px;
+}
