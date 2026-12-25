@@ -4,6 +4,8 @@ const registerForm = document.getElementById("register-form");
 const registerMessage = document.getElementById("register-message");
 const verifyForm = document.getElementById("verify-form");
 const verifyMessage = document.getElementById("verify-message");
+const loginForm = document.getElementById("login-form");
+const loginMessage = document.getElementById("login-message");
 
 
 if (registerForm) {
@@ -104,4 +106,32 @@ if (verifyForm) {
             window.location.href = "login.html";
         };
     })
+}
+
+
+
+if (loginForm) {
+    loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const response = await fetch(`${API_URL}/api/accounts/login`, {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+        const result = await response.json();
+
+        loginMessage.textContent = result.message;
+        if (result.status === "logged_in") {
+            window.location.href = "../index.html";
+        };
+    });
 }
