@@ -66,7 +66,7 @@ codeInputs.forEach((input, index) => {
             codeInputs[i].value = code[j]
         };
         if (code.length > 0) {
-            codeInputs[code.length - 1].focus();
+            codeInputs[index + j - 1].focus();
         };
     });
 });
