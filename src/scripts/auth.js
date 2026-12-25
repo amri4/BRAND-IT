@@ -44,7 +44,9 @@ if (registerForm) {
         );
 
         if (result.status === "pending_verification") {
-            window.location.href = `verify.html?email=${encodeURIComponent(email)}`;
+            sessionStorage.setItem("registration_token", result.registration_token)
+            sessionStorage.setItem("registration_email", email)
+            window.location.href = "verify.html";
             registerMessage.classList.add("message-success");
         } else if (result.status === "error") {
             registerMessage.classList.add("message-error");
@@ -83,11 +85,9 @@ codeInputs.forEach((input, index) => {
         };
     });
 });
+const email = sessionStorage.getItem("registration_email");
+const registrationToken = sessionStorage.getItem("registration_token");
 
-
-
-const params = new URLSearchParams(window.location.search);
-const email = params.get("email");
 if (verifyForm) {
     verifyForm.addEventListener("submit", async (event) => {
         event.preventDefault();
