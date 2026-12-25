@@ -39,3 +39,34 @@ if (registerForm) {
         }
     });
 }
+
+
+
+const codeInputs = document.querySelectorAll("#code-inputs input");
+
+codeInputs.forEach((input, index) => {
+    
+    input.addEventListener("input", () => {
+        input.value = input.value.replace(/\D/g, "")
+        if (input.value && index < codeInputs.length - 1) {
+            codeInputs[index + 1].focus();
+        }
+    });
+    input.addEventListener("keydown", (event) => {
+        if (event.key === "Backspace" && !input.value && index > 0) {
+            codeInputs[index - 1].focus();
+        }
+    });
+    input.addEventListener("paste", (event) => {
+        event.preventDefault()
+        const pastedText = event.clipboardData.getData("text");
+        const digits = pastedText.replace(/\D/g, "");
+        const code = digits.slice(0, 6);
+        for (let i = index, j = 0; i < code.length; i++) {
+            codeInputs[i].value = code[i]
+        };
+        if (code.length > 0) {
+            codeInputs[code.length - 1].focus();
+        };
+    });
+});
