@@ -1,3 +1,72 @@
+/* =================================
+   EVERYDAY — DESIGN SYSTEM
+================================= */
+
+:root {
+
+    /* ===== BACKGROUNDS ===== */
+    --background: #0B1020;
+    --background-secondary: #10182A;
+    --surface: #141C30;
+    --surface-hover: #1B2940;
+    --surface-active: #24344D;
+
+    /* ===== BRAND COLORS ===== */
+    --primary: #40577C;
+    --primary-hover: #4B668F;
+    --primary-active: #344968;
+
+    --accent: #58758C;
+    --accent-hover: #66869F;
+
+    /* ===== TEXT ===== */
+    --text: #FFFFFF;
+    --text-secondary: #A0AEC0;
+    --text-muted: #718096;
+    --text-disabled: #526078;
+    --text-on-primary: #FFFFFF;
+
+    /* ===== BORDERS ===== */
+    --border: #29374D;
+    --border-hover: #3B506D;
+    --border-focus: #58758C;
+
+    /* ===== STATUS COLORS ===== */
+    --success: #397D65;
+    --success-background: #172E29;
+
+    --error: #A84E58;
+    --error-background: #321F29;
+
+    --warning: #A8874E;
+    --warning-background: #302A20;
+
+    --info: #486C91;
+    --info-background: #1D293B;
+
+    /* ===== INTERACTION ===== */
+    --overlay: rgba(0, 0, 0, 0.6);
+    --shadow: rgba(0, 0, 0, 0.25);
+
+    /* ===== GLOBAL SIZES ===== */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+
+    /* ===== SPACING ===== */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+}
+
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
 * {
     box-sizing: border-box;
 }
@@ -5,16 +74,9 @@
 body {
     margin: 0;
     min-height: 100vh;
-    color: white;
-    background-color: #0B1020;
-    font-family: Arial, sans-serif;
-}
 
-:root {
-    --primary-color: #3685FF;
-    --accent-color: #35D9F2;
-    --surface-color: #141C30;
-    --text-color: #FFFFFF;
-    --text-secondary: #A0AEC0;
-    --border-color: #2B3852;
+    background: var(--background);
+    color: var(--text);
+
+    font-family: Arial, sans-serif;
 }
