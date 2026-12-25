@@ -64,7 +64,8 @@ codeInputs.forEach((input, index) => {
         const pastedText = event.clipboardData.getData("text");
         const digits = pastedText.replace(/\D/g, "");
         const code = digits.slice(0, 6);
-        for (let i = index, j = 0; j < code.length && i < codeInputs.length; i++, j++) {
+        let j = 0;
+        for (let i = index; j < code.length && i < codeInputs.length; i++, j++) {
             codeInputs[i].value = code[j]
         };
         if (j > 0) {
@@ -98,6 +99,9 @@ if (verifyForm) {
         });
         const result = await response.json()
 
-        verifyMessage.textContent = result.message
+        verifyMessage.textContent = result.message;
+        if (result.status === "registered") {
+            window.location.href = "login.html";
+        };
     })
 }
