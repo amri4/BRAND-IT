@@ -1,3 +1,9 @@
+.message-success {
+    color: var(--success);
+}
+.message-error {
+    color: var(--error);
+}
 
 /*===========REGISTRATION==============*/
 
