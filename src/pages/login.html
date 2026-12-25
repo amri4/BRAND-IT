@@ -16,24 +16,28 @@
             Log in to your Everyday account.
         </p>
         <form id="login-form">
-            <label for="email">
-                Email Address
-            </label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                required
-            >
-            <label for="password">
-                Password
-            </label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                required
-            >
+            <div class="email">
+                <label for="email">
+                    Email Address
+                </label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                >
+            </div>
+            <div class="password">
+                <label for="password">
+                    Password
+                </label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                >
+            </div>
             <p id="login-message" role="status"></p>
             <button id="login-button" type="submit">
                 Log in
