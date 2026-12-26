@@ -1,82 +1,212 @@
-/* =================================
-   EVERYDAY — DESIGN SYSTEM
-================================= */
+
+/* =========================================
+   EVERYDAY DESIGN SYSTEM
+   Theme: Midnight Navy / Slate Blue
+========================================= */
 
 :root {
 
-    /* ===== BACKGROUNDS ===== */
-    --background: #000926;
-    --background-secondary: #10182A;
-    --surface: #141C30;
-    --surface-hover: #1B2940;
-    --surface-active: #24344D;
+    /* =====================================
+       01. BACKGROUND COLORS
+    ===================================== */
 
-    /* ===== BRAND COLORS ===== */
-    --primary: #40577C;
-    --primary-hover: #4B668F;
-    --primary-active: #344968;
+    --background: #090E1A;
+    --background-secondary: #0E1728;
+    --background-tertiary: #111B2D;
+
+    /* =====================================
+       02. SURFACES
+    ===================================== */
+
+    --surface: #151F32;
+    --surface-secondary: #19253A;
+    --surface-hover: #1C2A40;
+    --surface-active: #24344D;
+    --surface-selected: #2B3E59;
+
+    /* =====================================
+       03. BRAND COLORS
+    ===================================== */
+
+    --primary: #344968;
+    --primary-hover: #405B7D;
+    --primary-active: #293B55;
+    --primary-subtle: #1A2940;
 
     --accent: #58758C;
-    --accent-hover: #66869F;
+    --accent-hover: #7189A5;
+    --accent-subtle: #1D2D40;
 
-    /* ===== TEXT ===== */
-    --text: #FFFFFF;
+    /* =====================================
+       04. TEXT COLORS
+    ===================================== */
+
+    --text: #F1F4F9;
     --text-secondary: #A0AEC0;
-    --text-muted: #718096;
-    --text-disabled: #526078;
+    --text-muted: #78879D;
+    --text-disabled: #526178;
+    --text-inverse: #090E1A;
     --text-on-primary: #FFFFFF;
 
-    /* ===== BORDERS ===== */
-    --border: #29374D;
-    --border-hover: #3B506D;
-    --border-focus: #58758C;
+    /* =====================================
+       05. BORDER COLORS
+    ===================================== */
 
-    /* ===== STATUS COLORS ===== */
-    --success: #397D65;
-    --success-background: #172E29;
+    --border: #29384F;
+    --border-subtle: #202D41;
+    --border-hover: #3A4C66;
+    --border-focus: #7189A5;
+    --border-active: #58758C;
 
-    --error: #ff6e7e;
+    /* =====================================
+       06. INPUT COLORS
+    ===================================== */
+
+    --input-background: #101A2B;
+    --input-background-hover: #172338;
+    --input-background-focus: #151F32;
+    --input-border: #29384F;
+    --input-placeholder: #78879D;
+    --input-text: #F1F4F9;
+
+    /* =====================================
+       07. BUTTON COLORS
+    ===================================== */
+
+    --button-primary: #344968;
+    --button-primary-hover: #405B7D;
+    --button-primary-active: #293B55;
+
+    --button-secondary: #1C2A40;
+    --button-secondary-hover: #24344D;
+
+    --button-disabled: #263246;
+    --button-text-disabled: #78879D;
+
+    /* =====================================
+       08. STATUS COLORS
+    ===================================== */
+
+    /* Success */
+    --success: #65A68A;
+    --success-hover: #79B79A;
+    --success-background: #172D29;
+    --success-border: #315B4B;
+
+    /* Error */
+    --error: #C07880;
+    --error-hover: #D18B93;
     --error-background: #321F29;
+    --error-border: #69404A;
 
-    --warning: #A8874E;
-    --warning-background: #302A20;
+    /* Warning */
+    --warning: #C1A16C;
+    --warning-hover: #D1B17B;
+    --warning-background: #332B20;
+    --warning-border: #695536;
 
-    --info: #486C91;
-    --info-background: #1D293B;
+    /* Information */
+    --info: #7897B8;
+    --info-hover: #91AACA;
+    --info-background: #1C2A3D;
+    --info-border: #3A526E;
 
-    /* ===== INTERACTION ===== */
-    --overlay: rgba(0, 0, 0, 0.6);
-    --shadow: rgba(0, 0, 0, 0.25);
+    /* =====================================
+       09. LINKS
+    ===================================== */
 
-    /* ===== GLOBAL SIZES ===== */
+    --link: #91A5BB;
+    --link-hover: #B1C1D2;
+    --link-active: #7189A5;
+
+    /* =====================================
+       10. OVERLAYS
+    ===================================== */
+
+    --overlay: rgba(0, 0, 0, 0.65);
+    --overlay-light: rgba(9, 14, 26, 0.45);
+    --backdrop: rgba(5, 9, 17, 0.8);
+
+    /* =====================================
+       11. SHADOWS
+    ===================================== */
+
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.18);
+    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.35);
+
+    /* =====================================
+       12. GRADIENTS
+    ===================================== */
+
+    --gradient-primary: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--accent)
+    );
+
+    --gradient-surface: linear-gradient(
+        145deg,
+        var(--surface),
+        var(--background-secondary)
+    );
+
+    --gradient-background: radial-gradient(
+        circle at top right,
+        #1C2A40 0%,
+        #0E1728 38%,
+        var(--background) 75%
+    );
+
+    /* =====================================
+       13. BORDER RADII
+    ===================================== */
+
+    --radius-xs: 4px;
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 14px;
     --radius-xl: 20px;
+    --radius-2xl: 26px;
+    --radius-full: 9999px;
 
-    /* ===== SPACING ===== */
+    /* =====================================
+       14. SPACING
+    ===================================== */
+
     --spacing-xs: 4px;
     --spacing-sm: 8px;
     --spacing-md: 16px;
     --spacing-lg: 24px;
     --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+
+    /* =====================================
+       15. TRANSITIONS
+    ===================================== */
+
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 350ms ease;
 }
 
 
-/* =================================
+/* =========================================
    GLOBAL STYLES
-================================= */
+========================================= */
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    color-scheme: dark;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
-
-    background: var(--background);
+    background: var(--gradient-background);
     color: var(--text);
-
     font-family: Arial, sans-serif;
 }
