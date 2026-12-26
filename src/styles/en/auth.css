@@ -50,6 +50,6 @@
     color: var(--info);
     background: transparent;
     border: none;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
     outline: 2px solid var(--input-border);
 }
