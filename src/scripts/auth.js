@@ -184,7 +184,7 @@ if (loginForm) {
         );
         
         if (result.status === "logged_in") {
-            window.location.href = "../index.html";
+            window.location.href = "home.html";
             loginMessage.classList.add("message-success");
         } else if (result.status === "error") {
             loginMessage.classList.add("message-error");
