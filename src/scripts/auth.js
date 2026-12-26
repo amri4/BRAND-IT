@@ -6,6 +6,7 @@ const verifyForm = document.getElementById("verify-form");
 const verifyMessage = document.getElementById("verify-message");
 const loginForm = document.getElementById("login-form");
 const loginMessage = document.getElementById("login-message");
+const resendButton = document.getElementById("resend-code");
 
 
 if (registerForm) {
@@ -87,6 +88,33 @@ codeInputs.forEach((input, index) => {
 });
 const email = sessionStorage.getItem("registration_email");
 const registrationToken = sessionStorage.getItem("registration_token");
+
+if (resendButton) {
+    resendButton.addEventListener("click", async () => {
+        const response = await fetch(`${API_URL}/api/accounts/resend`, {
+            method: "POST",
+            header: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                registration_token: registrationToken
+            })
+        });
+        const result = await response.json();
+
+        verifyMessage.textContent = result.message;
+
+        verifyMessage.classList.remove(
+            "message-success",
+            "message-error"
+        );
+        if (result.status === "success") {
+            verifyMessage.classList.add("message-success");
+        } else if (result.status === "error") {
+            verifyMessage.classList.add("message-error");
+        }
+    });
+}
 
 if (verifyForm) {
     verifyForm.addEventListener("submit", async (event) => {
