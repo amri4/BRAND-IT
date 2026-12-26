@@ -9,6 +9,21 @@ const loginMessage = document.getElementById("login-message");
 const resendButton = document.getElementById("resend-code");
 
 
+async function checkSession() {
+    const response = await fetch(`${API_URL}/api/accounts/session`, {
+        method: "GET",
+        credentials: "include"
+    });
+    const result = await response.json()
+    if (result.status === "logged_in") {
+        window.location.href = "home.html"
+    } else if (result.status === "not_logged_in") {
+        window.location.href = "index.html"
+    }
+}
+
+
+
 if (registerForm) {
     registerForm.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -191,3 +206,6 @@ if (loginForm) {
         }
     });
 }
+
+
+checkSession();
