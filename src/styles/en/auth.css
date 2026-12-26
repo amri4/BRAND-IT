@@ -49,4 +49,8 @@
 }
 .to-register {
     position: relative; top: 50px;
+    color: var(--info);
+}
+.to-register a {
+    color: var(--link);
 }
