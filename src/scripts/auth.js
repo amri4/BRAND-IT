@@ -108,7 +108,7 @@ if (resendButton) {
     resendButton.addEventListener("click", async () => {
         const response = await fetch(`${API_URL}/api/accounts/resend`, {
             method: "POST",
-            header: {
+            headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
