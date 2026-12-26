@@ -29,13 +29,23 @@
 /*==============LOGIN==================*/
 #login-form {
     position: relative; top: 50px;
-    background: var(--info-background)
+    background: linear-gradient(135deg, var(--info-background), var(--background));
 }
 .email {
     position: relative; top: -40px;
 }
 .email label {
     position: relative; top: -10px;
+}
+.email input {
+    background: var(--input-background);
+    outline: 2px solid var(--input-border);
+    outline-offset: 3px;
+    border: none;
+    border-radius: var(--radius-sm);
+}
+.email input:focus {
+    outline: 2px solid var(--input-border-focus);
 }
 .to-register {
     position: relative; top: 50px;
