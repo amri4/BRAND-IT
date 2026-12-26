@@ -208,4 +208,9 @@ if (loginForm) {
 }
 
 
-checkSession();
+if (
+    window.location.pathname.endsWith("/index.html") ||
+    window.location.pathname.endsWith("/")
+) {
+    checkSession();
+}
