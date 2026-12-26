@@ -210,7 +210,8 @@ if (loginForm) {
 
 if (
     window.location.pathname.endsWith("/index.html") ||
-    window.location.pathname.endsWith("/")
+    window.location.pathname.endsWith("/") ||
+    window.location.pathname.endsWith("/home.html")
 ) {
     checkSession();
 }
