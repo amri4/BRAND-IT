@@ -29,7 +29,7 @@
 /*==============LOGIN==================*/
 .header {
     background: var(--primary);
-    height: 25vh; width: 100vw
+    height: 25vh; width: 100vw;
 }
 .header p button {
     color: var(--info);
