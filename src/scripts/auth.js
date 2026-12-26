@@ -15,10 +15,13 @@ async function checkSession() {
         credentials: "include"
     });
     const result = await response.json()
-    if (result.status === "logged_in") {
+    const currentPage = window.location.pathname;
+    if (result.status === "logged_in" &&
+        (currentPage.endsWith("/login.html") || currentPage.endsWith("/"))
+       ) {
         window.location.href = "home.html"
-    } else if (result.status === "not_logged_in") {
-        window.location.href = "index.html"
+    } else if (result.status === "not_logged_in" && currentPage.endsWith("/home.html")) {
+        window.location.href = "login.html"
     }
 }
 
