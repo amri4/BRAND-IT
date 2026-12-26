@@ -46,10 +46,10 @@
 .email input:focus {
     outline: 2px solid var(--input-border-focus);
 }
-.to-register {
-    position: relative; top: 50px;
+.header p button {
     color: var(--info);
-}
-.to-register a {
-    color: var(--link);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    outline: 2px solid var(--input-border);
 }
