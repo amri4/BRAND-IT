@@ -32,13 +32,13 @@
     height: 30vh; width: 100vw;
 }
 .header h1 {
-    position: relative; left: 80px;
+    position: relative; left: 80px; top: 5px;
 }
 .header p {
-    position: relative; left: 100px; top: -10px;
+    position: relative; left: 100px; top: -5px;
 }
 .header button {
-    position: relative; left: 120px; top: -20px;
+    position: relative; left: 120px; top: -15px;
     color: var(--info);
     background: transparent;
     border: none;
