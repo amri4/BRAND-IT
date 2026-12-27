@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everyday | Register</title>
+    <link rel="stylesheet" href="../styles/en/main.css">
+    <link rel="stylesheet" href="../styles/en/auth.css">
+</head>
+<body>
+    <main>
+        <h1>
+            Create your account
+        </h1>
+        <p>
+            Join Everyday and make everyday life easier.
+        </p>
+        <form id="register-form">
+            <label for="first-name">
+                First Name
+            </label>
+            <input
+                type="text"
+                id="first-name"
+                name="first_name"
+                required
+            >
+            <label for="last-name">
+                Last Name
+            </label>
+            <input
+                type="text"
+                id="last-name"
+                name="last_name"
+                required
+            >
+            <label for="email">
+                Email Address
+            </label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                required
+            >
+            <label for="password">
+                Password
+            </label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                minlength="8"
+            >
+            <label for="confirm-password">
+                Confirm Password
+            </label>
+            <input
+                type="password"
+                id="confirm-password"
+                name="confirm_password"
+                required
+                minlength="8"
+            >
+            <p id="register-message" role="status"></p>
+            <button id="register-button" type="submit">
+                Create Account
+            </button>
+        </form>
+        <p>
+            Already have an account?
+            <a href="login.html">
+                Log in
+            </a>
+        </p>
+    </main>
+    <script src="../scripts/auth.js"></script>
+</body>
+</html>
