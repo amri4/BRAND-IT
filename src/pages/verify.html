@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everyday | Verify Email</title>
+    <link rel="stylesheet" href="../styles/en/main.css">
+    <link rel="stylesheet" href="../styles/en/auth.css">
+</head>
+<body>
+    <main>
+        <h1>
+            Verify your email
+        </h1>
+        <p>
+            We've sent a 6-digit verification code to your email. Enter it below to activate your account
+        </p>
+        <form id="verify-form">
+            <label for="code-1">
+                Verification code
+            </label>
+            <div class="otp" id="code-inputs">
+                <input
+                    type="text"
+                    id="code-1"
+                    maxlength="1"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                    required
+                >
+                <input
+                    type="text"
+                    id="code-2"
+                    maxlength="1"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                    required
+                >
+                <input
+                    type="text"
+                    id="code-3"
+                    maxlength="1"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                    required
+                >
+                <input
+                    type="text"
+                    id="code-4"
+                    maxlength="1"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                    required
+                >
+                <input
+                    type="text"
+                    id="code-5"
+                    maxlength="1"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                    required
+                >
+                <input
+                    type="text"
+                    id="code-6"
+                    maxlength="1"
+                    inputmode="numeric"
+                    pattern="[0-9]"
+                    required
+                >
+            </div>
+            <p id="verify-message" role="status"></p>
+            <button id="verify-button" type="submit">
+                Verify email
+            </button>
+        </form>
+        <p>
+            Didn't receive code?
+            <button type="button" id="resend-code">
+                Resend code
+            </button>
+        </p>
+    </main>
+    <script src="../scripts/auth.js"></script>
+</body>
+</html>
