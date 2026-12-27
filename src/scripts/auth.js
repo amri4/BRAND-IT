@@ -18,7 +18,7 @@ async function checkSession() {
     const result = await response.json()
     const currentPage = window.location.pathname;
     if (result.status === "logged_in" &&
-        (currentPage.endsWith("/login.html") || currentPage.endsWith("/"))
+        (currentPage.endsWith("/pages/login.html") || currentPage.endsWith("/"))
        ) {
         window.location.href = "home.html"
     } else if (result.status === "not_logged_in" && currentPage.endsWith("/home.html")) {
@@ -217,7 +217,7 @@ if (loginForm) {
 
 
 if (
-    window.location.pathname.endsWith("/login.html") ||
+    window.location.pathname.endsWith("/pages/login.html") ||
     window.location.pathname.endsWith("/") ||
     window.location.pathname.endsWith("/home.html")
 ) {
