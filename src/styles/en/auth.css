@@ -29,7 +29,7 @@
 /*==============LOGIN==================*/
 .header {
     background: var(--primary);
-    height: 30vh; width: 100vw;
+    height: 100px; width: 400px;
 }
 .header h1 {
     position: relative; left: 80px; top: 30px
