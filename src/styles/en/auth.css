@@ -1,8 +1,8 @@
 .message-success {
-    color: var(--success);
+    color: var(--status-col-success);
 }
 .message-error {
-    color: var(--error);
+    color: var(--status-col-error);
 }
 
 /*===========REGISTRATION==============*/
@@ -15,7 +15,7 @@
     justify-content: center;
 }
 .otp input{
-    color: var(--text);
+    color: var(--text-color-secondary);
     width: 32px; height: 40px;
     text-align: center;
     font-size: 34px;
