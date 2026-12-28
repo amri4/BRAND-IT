@@ -1,4 +1,17 @@
 root {
     /*----------STATUS----------*/
+    --status-col-success: #00ff21;
+    --status-col-warning: #ffb800;
+    --status-col-error: #ff5454;
+    /*--------------------------*/
+
+    /*--------BACKGROUND--------*/
+    --bg-col-1st: #000e2b;
+    --bg-col-2nd: #001135;
+    /*--------------------------*/
+
+    /*-----------TEXT-----------*/
+    --text-col-1st: #ffffff;
+    --text-col-2nd: #cfcfcf;
     /*--------------------------*/
 }
