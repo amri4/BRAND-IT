@@ -15,3 +15,6 @@
     --text-col-2nd: #cfcfcf;
     /*--------------------------*/
 }
+.body {
+    background: linear-gradient(45deg, var(--bg-col-1st), var(--bg-col-2nd));
+}
